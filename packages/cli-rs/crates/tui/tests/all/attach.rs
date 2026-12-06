@@ -317,7 +317,7 @@ fn clipboard_text_pastes_and_read_errors_toast() {
     setup.app.press("ctrl+v");
     setup.wait_for("Clipboard read timed out");
     setup.app.press("ctrl+v");
-    setup.wait_for("Clipboard read is not supported on this system");
+    setup.wait_for("No system clipboard reader is available.");
     setup.app.paste("");
     setup.app.advance(Duration::from_millis(5));
     assert_eq!(setup.text(), "[Pasted ~3 lines] ");

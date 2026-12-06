@@ -28,7 +28,9 @@ pub fn content(outcome: ClipboardOutcome) -> Result<Option<Content>, String> {
         },
         ClipboardOutcome::Failed { message, .. } => Err(message),
         ClipboardOutcome::TimedOut => Err("Clipboard read timed out".to_owned()),
-        ClipboardOutcome::Unsupported => Err("Clipboard read is not supported on this system".to_owned()),
+        ClipboardOutcome::Unsupported => {
+            Err("No system clipboard reader is available. Save the image to a file and paste its path.".to_owned())
+        }
         ClipboardOutcome::LimitExceeded => {
             Err("Clipboard content exceeded configured read or image conversion limits".to_owned())
         }
@@ -58,7 +60,7 @@ mod tests {
         assert!(content(ClipboardOutcome::LimitExceeded).is_err());
         assert_eq!(
             content(ClipboardOutcome::Unsupported),
-            Err("Clipboard read is not supported on this system".into())
+            Err("No system clipboard reader is available. Save the image to a file and paste its path.".into())
         );
         assert_eq!(
             content(ClipboardOutcome::Failed { code: 1, message: "no display".into() }),

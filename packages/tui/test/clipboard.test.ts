@@ -141,8 +141,10 @@ test("rejects only when no clipboard route accepted the write", async () => {
   expect(writes).toEqual([["hello", { destination: "all-available", selection: "clipboard" }]])
 })
 
-test("rejects reads when no clipboard route is supported", async () => {
+test("suggests attaching an image by path when clipboard reads are unavailable", async () => {
   const clipboard = createClipboardAdapter(coreClipboard({ read: { status: "unsupported" } }))
 
-  await expect(clipboard.read()).rejects.toThrow("Clipboard read is not supported on this system")
+  await expect(clipboard.read()).rejects.toThrow(
+    "No system clipboard reader is available. Save the image to a file and paste its path.",
+  )
 })
